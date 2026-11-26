@@ -1,30 +1,63 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Каталог товаров</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <title>Трекер настроения</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="script.js" defer></script>
 </head>
-<body>
-  <header>
-    <h1>Учебный интернет-магазин</h1>
-  </header>
+    <body>
+        <dialog id="authDialog" class="login-dialog" aria-labelledby="login-dialog-title">
+            <h2>Вход</h2>
+            <form class="login-form" id="authForm" action="#" method="dialog" novalidate>
+                <div class="login-field">
+                    <input type="text"     
+                    id="username"
+                    name="username"
+                    type="text"
+                    placeholder="Введите ваше имя"
+                    minlength="2"
+                    required
+                    >
+                </div>
 
-  <main>
-    <section>
-      <h2>Главная страница проекта</h2>
-      <p>
-        Это стартовая страница учебного frontend-проекта.
-        В дальнейшем здесь будет разработан многостраничный сайт
-        интернет-магазина или каталога услуг.
-      </p>
-    </section>
-  </main>
+                <div class="login-field">
+                    <input type="password" 
+                    id="password"
+                    name="password"
+                    type="text"
+                    placeholder="Введите пароль"
+                    minlength="4"
+                    required
+                    >
+                </div>
+                
+                <button type="submit" class="sing-in__button">Войти</button>
+                <p id="authError" class="error"></p>
+            </form>
+        </dialog>
 
-  <footer>
-    <p>&copy; 2026 Учебный проект</p>
-  </footer>
-</body>
+        <dialog id="surveyDialog" >
+            <div class="dialog-body">
+                <p class="progress" id="progressText"></p>
+                <div id="survey"></div>
+            </div>
+        </dialog>
+
+        <dialog id="resultDialog">
+            <div class="dialog-body">
+                <h2>Ваш результат</h2>
+                <p class="mood-result" id="resultText"></p>
+                <button type="button" id="resultCloseBtn">Завершить опрос</button>
+            </div>
+        </dialog>
+
+    <!-- Основной контент -->
+        <main id="app" class="hidden">
+            <h1>Добро пожаловать!</h1>
+            
+            <button id="logoutBtn" class="logout__button" type="button">Выйти</button>
+        </main>
+
+    </body>
 </html>
-

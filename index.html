@@ -3,9 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <title>Трекер настроения</title>
+    
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js"></script>
+
     <link rel="stylesheet" href="css/style.css">
     <script src="script.js" defer></script>
 </head>
+    
     <body>
         <dialog id="authDialog" class="login-dialog" aria-labelledby="login-dialog-title">
             <h2>Вход</h2>
@@ -47,17 +53,57 @@
         <dialog id="resultDialog">
             <div class="dialog-body">
                 <h2>Ваш результат</h2>
+
                 <p class="mood-result" id="resultText"></p>
+
+                <pre id="resultDetails"></pre> 
+
                 <button type="button" id="resultCloseBtn">Завершить опрос</button>
             </div>
         </dialog>
 
-    <!-- Основной контент -->
         <main id="app" class="hidden">
-            <h1>Добро пожаловать!</h1>
-            
-            <button id="logoutBtn" class="logout__button" type="button">Выйти</button>
-        </main>
 
+            <header id ="app" class="site-header">
+                <div class="website-logo">
+                    <img src="css/images/01a219bb-dd76-7193-bfa2-7025c3b02af7.png" alt="">
+                </div>
+                <button id="logoutBtn" class="logout__button" type="button">
+                    <i class='bx bx-user-x'></i>
+                    <p>log out</p>
+                </button>
+
+            </header>
+
+            <section class="today-section" id="todayMoodSection">
+                <div class="today-emoji" id="todayEmoji"></div>
+                <div class="today-info">
+                    <h2>Сегодняшнее настроение</h2>
+                    <p id="todayLabel"></p>
+                    
+                </div>
+                <button id="retakeSurveyBtn" type="button" class="btn-secondary">
+                        Пройти опрос повторно
+                </button>
+            </section>
+
+            <section class="stats-section">
+                <div class="stats-header">
+                    <h2>Статистика за месяц</h2>
+                    <input type="month" id="statsMonth">
+                </div>
+                <div class="stats-body">
+                    <div class="chart-wrap">
+                        <canvas id="moodChart"></canvas>
+                        </div>
+                    <ul id="statsList" class="stats-list"></ul>
+                </div>
+            </section>
+
+            <section class="calendar-section">
+                <h2>История настроения</h2>
+                <div id="calendar"></div>
+            </section>
+        </main>
     </body>
 </html>

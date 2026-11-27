@@ -1,0 +1,25 @@
+{
+  "name": "moodtraking",
+  "version": "1.0.0",
+  "description": "br# Учебный frontend-проект",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StepashkaPro/MoodTraking.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/StepashkaPro/MoodTraking/issues"
+  },
+  "homepage": "https://github.com/StepashkaPro/MoodTraking#readme",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}
